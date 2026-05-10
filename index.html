@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TT4R8 DUZELDEK</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Share+Tech+Mono&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#04080f;--card:#08121e;--border:rgba(0,220,255,.15);
+  --c:#00dcff;--t:#00ffd5;--p:#8b5cf6;--g:#00ff9d;--r:#ff2d55;
+  --o:#ff7b00;--pk:#ff4daa;--y:#ffe600;--tx:#bdd5f0;--mu:#5a7a9a;
+}
+html,body{background:var(--bg);color:var(--tx);font-family:'Exo 2',sans-serif;min-height:100vh;overflow-x:hidden;
+  background-image:radial-gradient(ellipse 80% 60% at 20% 40%,rgba(0,220,255,.04),transparent),
+  radial-gradient(ellipse 60% 80% at 80% 20%,rgba(139,92,246,.05),transparent),
+  linear-gradient(rgba(0,220,255,.018) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(0,220,255,.018) 1px,transparent 1px);
+  background-size:100%,100%,36px 36px,36px 36px}
+
+/* ── Animations ── */
+@keyframes scan{from{top:0}to{top:100%}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+@keyframes blink{0%,100%{opacity:1}45%,55%{opacity:.08}}
+@keyframes armL{0%,100%{transform:rotate(0)}50%{transform:rotate(-10deg)}}
+@keyframes armR{0%,100%{transform:rotate(0)}50%{transform:rotate(10deg)}}
+@keyframes dance{0%,100%{transform:rotate(0)}25%{transform:rotate(-25deg)}75%{transform:rotate(25deg)}}
+@keyframes ant{0%,100%{opacity:1}50%{opacity:.15}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes dotA{0%,100%{opacity:.15;transform:translateY(0)}50%{opacity:1;transform:translateY(-5px)}}
+@keyframes bounce{0%,100%{transform:translateY(0)}30%{transform:translateY(-18px)}60%{transform:translateY(-8px)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px) rotate(-3deg)}40%{transform:translateX(9px) rotate(3deg)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+@keyframes musicBob{0%,100%{transform:rotate(0) translateY(0)}20%{transform:rotate(-10deg) translateY(-10px)}40%{transform:rotate(0) translateY(-14px)}60%{transform:rotate(10deg) translateY(-10px)}80%{transform:rotate(0) translateY(-5px)}}
+@keyframes musicGlow{0%,100%{filter:drop-shadow(0 0 18px rgba(255,77,170,.4))}50%{filter:drop-shadow(0 0 50px rgba(255,77,170,.9)) drop-shadow(0 0 22px rgba(0,255,213,.5))}}
+@keyframes speakGlow{0%,100%{filter:drop-shadow(0 0 22px rgba(0,220,255,.35))}50%{filter:drop-shadow(0 0 44px rgba(0,255,213,.8))}}
+@keyframes noteFloat{0%{opacity:1;transform:translateY(0) scale(1) rotate(0)}100%{opacity:0;transform:translateY(-80px) scale(1.8) rotate(20deg)}}
+@keyframes hitReact{0%{transform:translateX(0) rotate(0)}15%{transform:translateX(-12px) rotate(-5deg)}30%{transform:translateX(12px) rotate(5deg)}45%{transform:translateX(-8px) rotate(-3deg)}60%{transform:translateX(8px) rotate(3deg)}75%{transform:translateX(-4px)}100%{transform:translateX(0) rotate(0)}}
+@keyframes selfGlow{0%,100%{box-shadow:0 0 8px rgba(139,92,246,.3)}50%{box-shadow:0 0 22px rgba(139,92,246,.7)}}
+@keyframes calcPop{0%{transform:scale(.82);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes rain{0%{color:var(--c)}25%{color:var(--pk)}50%{color:var(--g)}75%{color:var(--o)}100%{color:var(--c)}}
+@keyframes heartPop{0%{transform:scale(0) rotate(-30deg);opacity:0}60%{transform:scale(1.4) rotate(10deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:0;top:-60px}}
+@keyframes sing{0%,100%{transform:scaleY(1)}50%{transform:scaleY(0.3)}}
+@keyframes starSpin{0%{transform:rotate(0) scale(1)}50%{transform:rotate(180deg) scale(1.3)}100%{transform:rotate(360deg) scale(1)}}
+@keyframes popIn{0%{transform:scale(0);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-thumb{background:var(--c);border-radius:3px}
+
+/* Scanline */
+#scan{position:fixed;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,transparent,var(--t),transparent);opacity:.18;animation:scan 6s linear infinite;pointer-events:none;z-index:9999}
+
+/* Header */
+header{text-align:center;padding:14px 14px 11px;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;background:rgba(4,8,15,.93);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+header h1{font-family:'Orbitron',monospace;font-size:clamp(1.05rem,5vw,1.55rem);font-weight:900;letter-spacing:6px;background:linear-gradient(90deg,var(--c),var(--t));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sub{font-family:'Share Tech Mono',monospace;font-size:.52rem;color:var(--mu);letter-spacing:3px;margin-top:3px}
+.hrow{display:flex;justify-content:center;gap:14px;margin-top:7px;font-family:'Share Tech Mono',monospace;font-size:.55rem;flex-wrap:wrap}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--t);box-shadow:0 0 7px var(--t);animation:pulse 1.4s infinite;margin-right:5px;vertical-align:middle}
+
+/* Card */
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:13px 14px;position:relative;overflow:hidden;margin-bottom:0}
+.card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:linear-gradient(180deg,var(--c),var(--p))}
+.ctitle{font-family:'Orbitron',monospace;font-size:.5rem;letter-spacing:3px;color:var(--c);margin-bottom:9px}
+main{padding:11px;display:flex;flex-direction:column;gap:10px;max-width:500px;margin:0 auto;padding-bottom:30px}
+
+/* Robot section */
+#rsec{display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0;position:relative}
+#rwrap{position:relative;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;filter:drop-shadow(0 0 24px rgba(0,220,255,.28))}
+#rwrap.speaking{animation:speakGlow 1s infinite}
+#rwrap.bounce{animation:bounce .6s ease}
+#rwrap.shake{animation:shake .45s ease}
+#rwrap.hit{animation:hitReact .5s ease}
+#rwrap.music{animation:musicBob .65s ease-in-out infinite,musicGlow 1s ease-in-out infinite}
+
+/* Speech bubble */
+#bubble{position:absolute;top:-65px;left:50%;transform:translateX(-50%);background:rgba(6,14,28,.97);border:1px solid var(--t);border-radius:10px;padding:8px 14px;font-family:'Share Tech Mono',monospace;font-size:.63rem;color:var(--t);white-space:nowrap;max-width:270px;overflow:hidden;text-overflow:ellipsis;box-shadow:0 0 18px rgba(0,255,213,.22);z-index:10;pointer-events:none;animation:fadeUp .25s ease}
+#bubble.music{border-color:var(--pk);color:var(--pk);box-shadow:0 0 18px rgba(255,77,170,.4)}
+#bubble.hit{border-color:var(--r);color:var(--r);box-shadow:0 0 18px rgba(255,45,85,.5)}
+#bubble::after{content:'';position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:7px solid var(--t)}
+#bubble.music::after{border-top-color:var(--pk)}
+#bubble.hit::after{border-top-color:var(--r)}
+
+/* Floating hearts/stars */
+.float-emoji{position:absolute;font-size:1.3rem;pointer-events:none;animation:heartPop 1.2s ease-out forwards;z-index:20}
+.music-note{position:absolute;pointer-events:none;animation:noteFloat 1.6s ease-out forwards;z-index:10;font-size:1.4rem}
+
+/* Headphones */
+#hphones{position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:2.8rem;display:none;animation:pulse .9s infinite;z-index:5;pointer-events:none}
+
+.elabel{font-family:'Orbitron',monospace;font-size:.6rem;letter-spacing:3px;color:var(--t);text-align:center}
+.hint{font-family:'Share Tech Mono',monospace;font-size:.52rem;color:var(--mu);text-align:center;letter-spacing:2px}
+.vstatus{font-family:'Share Tech Mono',monospace;font-size:.5rem;text-align:center}
+
+/* Arms */
+#armL{animation:armL 3s ease-in-out infinite;transform-origin:35px 215px}
+#armR{animation:armR 3s ease-in-out .5s infinite;transform-origin:245px 215px}
+#armL.dance{animation:dance .5s ease-in-out infinite;transform-origin:35px 215px}
+#armR.dance{animation:dance .5s ease-in-out .25s infinite;transform-origin:245px 215px}
+
+/* Mouth singing bar */
+#sing-bar{display:none;align-items:center;justify-content:center;gap:3px;height:18px;margin-top:6px}
+.sbar{width:3px;border-radius:3px;background:var(--pk);transition:height .1s}
+
+/* Owner */
+.orow{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.avt{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--c));display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:bold;border:2px solid var(--t);box-shadow:0 0 10px rgba(0,220,255,.3);flex-shrink:0;font-family:'Orbitron',monospace;color:var(--t)}
+
+/* Inputs */
+input[type=text],textarea{background:rgba(0,220,255,.05);border:1px solid var(--border);border-radius:7px;padding:8px 11px;color:var(--tx);font-family:'Exo 2',sans-serif;font-size:.82rem;transition:border-color .3s;-webkit-appearance:none;appearance:none;width:100%}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--t)}
+input[type=text]::placeholder,textarea::placeholder{color:var(--mu)}
+
+/* Buttons */
+.btn{background:rgba(0,220,255,.08);border:1px solid var(--t);border-radius:7px;color:var(--t);padding:8px 12px;cursor:pointer;font-family:'Orbitron',monospace;font-size:.48rem;letter-spacing:1px;transition:all .2s;white-space:nowrap;-webkit-tap-highlight-color:transparent;touch-action:manipulation;min-height:40px}
+.btn:active:not(:disabled){background:rgba(0,220,255,.2);transform:scale(.96)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.red{border-color:var(--r);color:var(--r);background:rgba(255,45,85,.08)}
+.btn.grn{border-color:var(--g);color:var(--g);background:rgba(0,255,157,.08)}
+.btn.pk{border-color:var(--pk);color:var(--pk);background:rgba(255,77,170,.08)}
+.btn.mact{border-color:var(--pk);color:#04080f;background:linear-gradient(135deg,var(--pk),var(--p));box-shadow:0 0 14px rgba(255,77,170,.5);animation:pulse .9s infinite}
+.btn.sact{border-color:var(--p);color:#04080f;background:linear-gradient(135deg,var(--p),var(--c));animation:pulse .9s infinite}
+.btn.sing-act{border-color:var(--y);color:#04080f;background:linear-gradient(135deg,var(--y),var(--o));animation:pulse .9s infinite}
+.irow{display:flex;gap:6px}
+
+/* Emotion grid */
+.egrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.ebtn{background:rgba(0,220,255,.04);border:1px solid rgba(0,220,255,.14);border-radius:9px;padding:10px 4px 8px;cursor:pointer;text-align:center;transition:all .2s;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.ebtn:active{background:rgba(0,220,255,.12);transform:scale(.94)}
+.eic{font-size:1.45rem}
+.elb{font-family:'Share Tech Mono',monospace;font-size:.48rem;letter-spacing:1px;color:var(--mu)}
+
+/* Voice bars */
+.vbars{display:flex;align-items:center;justify-content:center;gap:3px;height:40px}
+.vb{width:3px;border-radius:3px;background:rgba(0,220,255,.15);transition:height .09s,background .3s,box-shadow .3s}
+.vb.on{background:var(--t);box-shadow:0 0 5px var(--t)}
+.vb.mu{background:var(--pk);box-shadow:0 0 5px var(--pk)}
+.vb.sg{background:var(--y);box-shadow:0 0 5px var(--y)}
+.vstate{font-family:'Share Tech Mono',monospace;font-size:.52rem;text-align:center;margin-top:5px;color:var(--mu);transition:color .3s}
+.vstate.sp{color:var(--t)}
+.vstate.th{color:var(--p)}
+.vstate.mu{color:var(--pk);animation:rain 2s infinite}
+.vstate.sg{color:var(--y);animation:rain 2s infinite}
+
+/* Stats */
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.si{background:rgba(0,220,255,.04);border:1px solid rgba(0,220,255,.07);border-radius:7px;padding:9px 10px}
+.sl{font-family:'Share Tech Mono',monospace;font-size:.47rem;color:var(--mu);letter-spacing:1px}
+.sv{font-family:'Orbitron',monospace;font-size:.76rem;color:var(--t);margin-top:3px}
+.sbb{height:2px;background:rgba(0,220,255,.09);border-radius:2px;margin-top:6px;overflow:hidden}
+.sbf{height:100%;background:linear-gradient(90deg,var(--c),var(--t));border-radius:2px;transition:width .5s}
+
+/* Chat */
+#chatbox{height:290px;overflow-y:auto;display:flex;flex-direction:column;gap:7px;padding-right:4px;scroll-behavior:smooth}
+.msg{padding:8px 12px;border-radius:10px;font-size:.79rem;line-height:1.55;max-width:93%;animation:fadeUp .28s ease}
+.msg.r{align-self:flex-start;background:rgba(0,220,255,.07);border:1px solid rgba(0,220,255,.18);border-left:3px solid var(--t);color:var(--t);font-family:'Share Tech Mono',monospace}
+.msg.u{align-self:flex-end;background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.25);border-right:3px solid var(--p);color:#c4aaff}
+.msg.s{align-self:center;background:rgba(255,123,0,.07);border:1px solid rgba(255,123,0,.2);color:var(--o);font-size:.7rem;text-align:center}
+.msg.st{align-self:flex-start;background:rgba(139,92,246,.07);border:1px solid rgba(139,92,246,.2);border-left:3px solid var(--p);color:#c4aaff;font-family:'Share Tech Mono',monospace;font-style:italic;animation:selfGlow 2s infinite,fadeUp .28s ease}
+.msg.sg{align-self:flex-start;background:rgba(255,230,0,.06);border:1px solid rgba(255,230,0,.2);border-left:3px solid var(--y);color:var(--y);font-family:'Share Tech Mono',monospace;animation:fadeUp .28s ease}
+.tdots{display:flex;gap:4px;padding:8px 12px;align-self:flex-start}
+.tdots span{width:6px;height:6px;border-radius:50%;background:var(--t);display:inline-block}
+.tdots span:nth-child(1){animation:dotA 1s 0s infinite}
+.tdots span:nth-child(2){animation:dotA 1s .2s infinite}
+.tdots span:nth-child(3){animation:dotA 1s .4s infinite}
+.crow{display:flex;gap:6px;margin-top:9px}
+
+/* Functions grid */
+.fgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.fbtn{background:rgba(0,220,255,.04);border:1px solid rgba(0,220,255,.14);border-radius:9px;padding:12px 6px;cursor:pointer;text-align:center;transition:all .2s;display:flex;flex-direction:column;align-items:center;gap:5px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.fbtn:active{background:rgba(0,220,255,.12);transform:scale(.94)}
+.fic{font-size:1.5rem}
+.flb{font-family:'Share Tech Mono',monospace;font-size:.5rem;letter-spacing:1px;color:var(--mu)}
+
+/* Calc popup */
+#calcp{position:fixed;inset:0;z-index:500;background:rgba(4,8,15,.96);display:none;flex-direction:column;align-items:center;justify-content:center;backdrop-filter:blur(10px)}
+#calcp.open{display:flex}
+.ci{background:var(--card);border:1px solid var(--t);border-radius:16px;padding:18px;width:300px;max-width:92vw;animation:calcPop .25s ease}
+.cd{background:rgba(0,255,213,.05);border:1px solid rgba(0,255,213,.2);border-radius:8px;padding:12px 14px;text-align:right;margin-bottom:12px}
+.ce{font-family:'Share Tech Mono',monospace;font-size:.62rem;color:var(--mu);min-height:13px}
+.cv{font-family:'Orbitron',monospace;font-size:1.6rem;color:var(--t);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.cb{background:rgba(0,220,255,.06);border:1px solid rgba(0,220,255,.15);border-radius:8px;padding:14px 5px;font-family:'Orbitron',monospace;font-size:.7rem;color:var(--tx);cursor:pointer;text-align:center;transition:all .14s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.cb:active{background:rgba(0,220,255,.2);transform:scale(.92)}
+.cb.op{color:var(--c);border-color:rgba(0,220,255,.3)}
+.cb.eq{background:linear-gradient(135deg,var(--c),var(--t));color:#04080f;border:none}
+.cb.cls{color:var(--r);border-color:rgba(255,45,85,.3)}
+
+/* Weather popup */
+#weatherp{position:fixed;inset:0;z-index:500;background:rgba(4,8,15,.96);display:none;flex-direction:column;align-items:center;justify-content:center;backdrop-filter:blur(10px)}
+#weatherp.open{display:flex}
+
+/* Self-talk indicator */
+#sti{position:fixed;bottom:14px;right:14px;z-index:200;background:rgba(139,92,246,.14);border:1px solid rgba(139,92,246,.35);border-radius:20px;padding:7px 14px;font-family:'Share Tech Mono',monospace;font-size:.5rem;color:var(--p);display:none;animation:selfGlow 2s infinite}
+
+/* Sing mode colors */
+.sing-mode{border-color:rgba(255,230,0,.3)!important}
+.sing-mode::before{background:linear-gradient(180deg,var(--y),var(--o))!important}
+</style>
+</head>
+<body>
+<div id="scan"></div>
+
+<!-- CALCULATOR -->
+<div id="calcp" onclick="if(event.target===this)closeCalc()">
+  <div class="ci">
+    <div class="ctitle" style="margin-bottom:12px">🧮 HESABLAYICI</div>
+    <div class="cd"><div class="ce" id="ce"></div><div class="cv" id="cv">0</div></div>
+    <div class="cgrid">
+      <div class="cb cls" onclick="cC()">C</div>
+      <div class="cb op" onclick="cI('(')">(</div>
+      <div class="cb op" onclick="cI(')')">)</div>
+      <div class="cb op" onclick="cI('/')">÷</div>
+      <div class="cb" onclick="cI('7')">7</div><div class="cb" onclick="cI('8')">8</div><div class="cb" onclick="cI('9')">9</div>
+      <div class="cb op" onclick="cI('*')">×</div>
+      <div class="cb" onclick="cI('4')">4</div><div class="cb" onclick="cI('5')">5</div><div class="cb" onclick="cI('6')">6</div>
+      <div class="cb op" onclick="cI('-')">−</div>
+      <div class="cb" onclick="cI('1')">1</div><div class="cb" onclick="cI('2')">2</div><div class="cb" onclick="cI('3')">3</div>
+      <div class="cb op" onclick="cI('+')">+</div>
+      <div class="cb" onclick="cI('0')" style="grid-column:span 2">0</div>
+      <div class="cb" onclick="cI('.')">.</div>
+      <div class="cb eq" onclick="cEq()">=</div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <button class="btn" style="flex:1" onclick="cBk()">← SİL</button>
+      <button class="btn red" style="flex:1" onclick="closeCalc()">BAĞLA</button>
+    </div>
+  </div>
+</div>
+
+<header>
+  <h1>TT4R8 DUZELDEK</h1>
+  <div class="sub">SUPER AĞILLI ROBOT · v6.0.0</div>
+  <div class="hrow">
+    <span><span class="dot"></span>AKTİV</span>
+    <span id="clk" style="color:var(--mu)">00:00:00</span>
+    <span id="ohdr" style="color:var(--c)">SAHİB: —</span>
+  </div>
+</header>
+
+<main>
+
+<!-- ROBOT -->
+<section id="rsec">
+  <div id="rwrap" onclick="handleClick(event)" ondblclick="handleDblClick()" oncontextmenu="handleLongPress(event)">
+    <div id="bubble" style="display:none"></div>
+    <div id="hphones">🎧</div>
+
+    <svg id="rsvg" width="240" height="300" viewBox="0 0 280 340">
+      <defs>
+        <filter id="eg" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="mg" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="ag"><feGaussianBlur stdDeviation="4"/></filter>
+      </defs>
+      <!-- Antennas -->
+      <line x1="140" y1="40" x2="140" y2="10" stroke="#8a9bb5" stroke-width="2"/>
+      <circle cx="140" cy="7" r="5" fill="#00ffd5" filter="url(#ag)" style="animation:ant 2s infinite"/>
+      <line x1="110" y1="50" x2="90" y2="20" stroke="#8a9bb5" stroke-width="1.5"/>
+      <circle cx="88" cy="18" r="3.5" fill="#00dcff" filter="url(#ag)" style="animation:ant 2.4s .4s infinite"/>
+      <line x1="170" y1="50" x2="190" y2="20" stroke="#8a9bb5" stroke-width="1.5"/>
+      <circle cx="192" cy="18" r="3.5" fill="#8b5cf6" filter="url(#ag)" style="animation:ant 1.8s .8s infinite"/>
+      <!-- Head -->
+      <rect x="60" y="42" width="160" height="150" rx="24" fill="#0c1c31" stroke="#8a9bb5" stroke-width="2"/>
+      <rect x="70" y="52" width="140" height="130" rx="18" fill="#071422" stroke="rgba(0,220,255,.2)" stroke-width="1"/>
+      <!-- Status bar -->
+      <rect x="105" y="58" width="70" height="8" rx="4" fill="none" stroke="rgba(0,220,255,.2)" stroke-width="1"/>
+      <rect x="118" y="60" width="14" height="4" rx="2" fill="#00dcff" opacity=".4"/>
+      <rect x="136" y="60" width="14" height="4" rx="2" fill="#8b5cf6" opacity=".4"/>
+      <rect x="154" y="60" width="14" height="4" rx="2" fill="#00ffd5" opacity=".4"/>
+      <!-- Eyes -->
+      <g id="eyeL" style="transform-origin:110px 145px">
+        <circle cx="110" cy="145" r="26" fill="#091422" stroke="#8a9bb5" stroke-width="2"/>
+        <circle id="irisL" cx="110" cy="145" r="22" fill="#1e90ff" filter="url(#eg)" style="transition:r .3s,fill .4s"/>
+        <circle id="pupL" cx="110" cy="145" r="8" fill="#001122" style="transition:cx .1s,cy .1s"/>
+        <circle id="shL" cx="105" cy="140" r="3.5" fill="rgba(255,255,255,.8)"/>
+      </g>
+      <circle id="tearL" cx="110" cy="173" r="3" fill="#4488ff" opacity="0" style="transition:opacity .5s"/>
+      <g id="eyeR" style="transform-origin:170px 145px">
+        <circle cx="170" cy="145" r="26" fill="#091422" stroke="#8a9bb5" stroke-width="2"/>
+        <circle id="irisR" cx="170" cy="145" r="22" fill="#1e90ff" filter="url(#eg)" style="transition:r .3s,fill .4s"/>
+        <circle id="pupR" cx="170" cy="145" r="8" fill="#001122" style="transition:cx .1s,cy .1s"/>
+        <circle id="shR" cx="165" cy="140" r="3.5" fill="rgba(255,255,255,.8)"/>
+      </g>
+      <circle id="tearR" cx="170" cy="173" r="3" fill="#4488ff" opacity="0" style="transition:opacity .5s"/>
+      <!-- Nose -->
+      <rect x="132" y="162" width="16" height="4" rx="2" fill="#8a9bb5" opacity=".4"/>
+      <!-- Mouth -->
+      <path id="mouth" d="M 95 175 Q 140 185 185 175" fill="none" stroke="#00ffd5" stroke-width="2.5" stroke-linecap="round" filter="url(#mg)" style="transition:d .4s"/>
+      <!-- Cheeks -->
+      <rect x="62" y="130" width="22" height="28" rx="5" fill="#071422" stroke="rgba(0,220,255,.18)" stroke-width="1"/>
+      <line x1="64" y1="136" x2="82" y2="136" stroke="rgba(0,220,255,.25)" stroke-width="1"/>
+      <line x1="64" y1="141" x2="82" y2="141" stroke="rgba(0,220,255,.25)" stroke-width="1"/>
+      <line x1="64" y1="146" x2="82" y2="146" stroke="rgba(0,220,255,.25)" stroke-width="1"/>
+      <line x1="64" y1="151" x2="82" y2="151" stroke="rgba(0,220,255,.25)" stroke-width="1"/>
+      <rect x="196" y="130" width="22" height="28" rx="5" fill="#071422" stroke="rgba(0,220,255,.18)" stroke-width="1"/>
+      <line x1="198" y1="136" x2="216" y2="136" stroke="rgba(0,220,255,.25)" stroke-width="1"/>
+      <line x1="198" y1="141" x2="216" y2="141" stroke="rgba(0,220,255,.25)" stroke-width="1"/>
+      <line x1="198" y1="146" x2="216" y2="146" stroke="rgba(0,220,255,.25)" stroke-width="1"/>
+      <line x1="198" y1="151" x2="216" y2="151" stroke="rgba(0,220,255,.25)" stroke-width="1"/>
+      <!-- Neck -->
+      <rect x="118" y="192" width="44" height="20" rx="5" fill="#0c1c31" stroke="#8a9bb5" stroke-width="1.5"/>
+      <line x1="128" y1="196" x2="128" y2="210" stroke="rgba(0,220,255,.25)" stroke-width="1"/>
+      <line x1="140" y1="196" x2="140" y2="210" stroke="rgba(0,220,255,.25)" stroke-width="1"/>
+      <line x1="152" y1="196" x2="152" y2="210" stroke="rgba(0,220,255,.25)" stroke-width="1"/>
+      <!-- Body -->
+      <rect x="50" y="210" width="180" height="120" rx="18" fill="#0c1c31" stroke="#8a9bb5" stroke-width="1.5"/>
+      <rect x="62" y="222" width="156" height="96" rx="12" fill="#071422" stroke="rgba(0,220,255,.16)" stroke-width="1"/>
+      <rect x="78" y="230" width="124" height="60" rx="9" fill="#04080f" stroke="rgba(0,220,255,.25)" stroke-width="1"/>
+      <circle cx="94" cy="248" r="4" fill="#00ff9d" style="animation:blink 1.2s 0s infinite"/>
+      <circle cx="112" cy="248" r="4" fill="#00dcff" style="animation:blink 1.48s .2s infinite"/>
+      <circle cx="130" cy="248" r="4" fill="#8b5cf6" style="animation:blink 1.76s .4s infinite"/>
+      <circle cx="148" cy="248" r="4" fill="#ff7b00" style="animation:blink 2.04s .6s infinite"/>
+      <circle cx="166" cy="248" r="4" fill="#00ffd5" style="animation:blink 1.9s .8s infinite"/>
+      <circle cx="184" cy="248" r="4" fill="#ff2d55" style="animation:blink 2.3s 1s infinite"/>
+      <line x1="84" y1="260" x2="196" y2="260" stroke="rgba(0,220,255,.14)" stroke-width="1"/>
+      <line x1="84" y1="270" x2="196" y2="270" stroke="rgba(0,220,255,.14)" stroke-width="1"/>
+      <line x1="84" y1="278" x2="196" y2="278" stroke="rgba(0,220,255,.14)" stroke-width="1"/>
+      <!-- Arms -->
+      <g id="armL">
+        <rect x="16" y="212" width="38" height="90" rx="12" fill="#0c1c31" stroke="#8a9bb5" stroke-width="1.5"/>
+        <rect x="20" y="224" width="30" height="50" rx="8" fill="#071422" stroke="rgba(0,220,255,.12)" stroke-width="1"/>
+        <circle cx="35" cy="302" r="13" fill="#0c1c31" stroke="#8a9bb5" stroke-width="1.5"/>
+        <circle cx="35" cy="302" r="7" fill="#071422" stroke="rgba(0,220,255,.18)" stroke-width="1"/>
+      </g>
+      <g id="armR">
+        <rect x="226" y="212" width="38" height="90" rx="12" fill="#0c1c31" stroke="#8a9bb5" stroke-width="1.5"/>
+        <rect x="230" y="224" width="30" height="50" rx="8" fill="#071422" stroke="rgba(0,220,255,.12)" stroke-width="1"/>
+        <circle cx="245" cy="302" r="13" fill="#0c1c31" stroke="#8a9bb5" stroke-width="1.5"/>
+        <circle cx="245" cy="302" r="7" fill="#071422" stroke="rgba(0,220,255,.18)" stroke-width="1"/>
+      </g>
+      <!-- Legs -->
+      <rect x="80" y="328" width="44" height="10" rx="5" fill="#0c1c31" stroke="#8a9bb5" stroke-width="1.5"/>
+      <rect x="156" y="328" width="44" height="10" rx="5" fill="#0c1c31" stroke="#8a9bb5" stroke-width="1.5"/>
+    </svg>
+  </div>
+
+  <div class="elabel" id="elabel">NORMAL</div>
+  <div class="hint">[ TOXUN · İKİ DƏFƏ · SAĞ KLİK ]</div>
+  <div class="vstatus" id="vstatus" style="color:#ff7b00">⏳ Hazırlanır...</div>
+</section>
+
+<!-- OWNER -->
+<div class="card">
+  <div class="ctitle">⚙ SAHİB</div>
+  <div class="orow">
+    <div class="avt" id="avt">?</div>
+    <div>
+      <div style="font-family:'Orbitron',monospace;font-size:.7rem;color:var(--t)" id="onm">Naməlum</div>
+      <div style="font-family:'Share Tech Mono',monospace;font-size:.52rem;margin-top:2px;color:var(--mu)" id="ocnf">▸ TƏSBİT EDİLMƏYİB</div>
+    </div>
+  </div>
+  <div class="irow">
+    <input type="text" id="oinp" placeholder="Adınızı yazın..." maxlength="20" onkeydown="if(event.key==='Enter')confOwner()">
+    <button class="btn" onclick="confOwner()">TƏSDİQ</button>
+  </div>
+</div>
+
+<!-- MUSIC + SING + SELF TALK -->
+<div class="card" style="border-color:rgba(255,77,170,.2)">
+  <div class="ctitle" style="color:var(--pk)">🎵 MUSİQİ & MAHNΙ</div>
+  <div style="display:flex;gap:7px;flex-wrap:wrap">
+    <button class="btn pk" id="mbtn" onclick="toggleMusic()">🎧 MUSİQİYƏ QULAQ AS</button>
+    <button class="btn" id="singbtn" onclick="toggleSing()" style="border-color:var(--y);color:var(--y);background:rgba(255,230,0,.07)">🎤 MAHNΙ OXUSUN</button>
+    <button class="btn" id="stbtn" onclick="toggleSelfTalk()">💬 ÖZ-ÖZÜNƏ</button>
+  </div>
+  <div id="mstt" style="font-family:'Share Tech Mono',monospace;font-size:.52rem;color:var(--mu);margin-top:8px">▸ BAĞLI</div>
+  <!-- Sing bars -->
+  <div id="sing-bar" style="display:none;align-items:center;justify-content:center;gap:3px;height:22px;margin-top:8px">
+    <div class="sbar" style="height:4px"></div><div class="sbar" style="height:10px"></div>
+    <div class="sbar" style="height:16px"></div><div class="sbar" style="height:8px"></div>
+    <div class="sbar" style="height:20px"></div><div class="sbar" style="height:12px"></div>
+    <div class="sbar" style="height:18px"></div><div class="sbar" style="height:6px"></div>
+    <div class="sbar" style="height:14px"></div><div class="sbar" style="height:10px"></div>
+  </div>
+</div>
+
+<!-- EMOTIONS -->
+<div class="card">
+  <div class="ctitle">😊 EMOSİYALAR</div>
+  <div class="egrid">
+    <div class="ebtn" onclick="triggerEmo('happy')"><span class="eic">😄</span><span class="elb">XOŞBƏXT</span></div>
+    <div class="ebtn" onclick="triggerEmo('sad')"><span class="eic">😢</span><span class="elb">KƏDƏR</span></div>
+    <div class="ebtn" onclick="triggerEmo('angry')"><span class="eic">😡</span><span class="elb">QƏZƏB</span></div>
+    <div class="ebtn" onclick="triggerEmo('surprised')"><span class="eic">😮</span><span class="elb">HEYRƏT</span></div>
+    <div class="ebtn" onclick="triggerEmo('thinking')"><span class="eic">🤔</span><span class="elb">DÜŞÜNCƏ</span></div>
+    <div class="ebtn" onclick="triggerEmo('love')"><span class="eic">❤️</span><span class="elb">SEVGİ</span></div>
+    <div class="ebtn" onclick="triggerEmo('excited')"><span class="eic">🥳</span><span class="elb">COŞQU</span></div>
+    <div class="ebtn" onclick="triggerEmo('scared')"><span class="eic">😨</span><span class="elb">QORXU</span></div>
+    <div class="ebtn" onclick="triggerEmo('cool')"><span class="eic">😎</span><span class="elb">KLASS</span></div>
+  </div>
+</div>
+
+<!-- FUNCTIONS -->
+<div class="card">
+  <div class="ctitle">🛠️ FUNKSİYALAR</div>
+  <div class="fgrid">
+    <div class="fbtn" onclick="openCalc()"><span class="fic">🧮</span><span class="flb">HESABLAYICI</span></div>
+    <div class="fbtn" onclick="showDT()"><span class="fic">📅</span><span class="flb">TARİX & SAAT</span></div>
+    <div class="fbtn" onclick="quickAI('joke')"><span class="fic">😂</span><span class="flb">ZARAFAT DE</span></div>
+    <div class="fbtn" onclick="quickAI('fact')"><span class="fic">🧠</span><span class="flb">MARAQLΙ FAKT</span></div>
+    <div class="fbtn" onclick="quickAI('motive')"><span class="fic">💪</span><span class="flb">MOTİVASİYA</span></div>
+    <div class="fbtn" onclick="quickAI('poem')"><span class="fic">✍️</span><span class="flb">ŞEİR OX</span></div>
+    <div class="fbtn" onclick="quickAI('riddle')"><span class="fic">🎭</span><span class="flb">TAP-TAPMACA</span></div>
+    <div class="fbtn" onclick="quickAI('recipe')"><span class="fic">🍳</span><span class="flb">RESEPT DE</span></div>
+  </div>
+</div>
+
+<!-- CHAT -->
+<div class="card">
+  <div class="ctitle">💬 SÖHBƏT (AI İLƏ)</div>
+  <div id="chatbox"></div>
+  <div class="crow">
+    <input type="text" id="cinp" placeholder="İstənilən sual..." maxlength="300" onkeydown="if(event.key==='Enter')sendMsg()">
+    <button class="btn" id="sbtn" onclick="sendMsg()">GÖNDƏR</button>
+  </div>
+</div>
+
+<!-- VOICE -->
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+    <div class="ctitle" style="margin-bottom:0">🔊 SƏS</div>
+    <button class="btn grn" id="vtbtn" onclick="toggleVoice()">SƏS: AÇIQ</button>
+  </div>
+  <div class="vbars" id="vbars"></div>
+  <div class="vstate" id="vstl">▸ GÖZLƏYİR</div>
+</div>
+
+<!-- STATS -->
+<div class="card">
+  <div class="ctitle">📊 SİSTEM</div>
+  <div class="sgrid">
+    <div class="si"><div class="sl">DANIŞIQ</div><div class="sv" id="sttlk">0</div><div class="sbb"><div class="sbf" id="brlk" style="width:0%"></div></div></div>
+    <div class="si"><div class="sl">EMOSİYA</div><div class="sv" id="stemo">NORMAL</div><div class="sbb"><div class="sbf" style="width:50%"></div></div></div>
+    <div class="si"><div class="sl">VURUŞ</div><div class="sv" id="sthit">0</div><div class="sbb"><div class="sbf" id="brhit" style="width:0%"></div></div></div>
+    <div class="si"><div class="sl">VERSİYA</div><div class="sv">6.0.0</div><div class="sbb"><div class="sbf" style="width:70%"></div></div></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="card">
+  <div class="ctitle">ℹ️ HAQQINDA</div>
+  <div style="font-family:'Share Tech Mono',monospace;font-size:.56rem;color:var(--mu);line-height:2.1">
+    <div>▸ Claude AI (Sonnet 4) ilə işləyir</div>
+    <div>▸ Üzünə vuranda "Hey məni niyə vurursan?!" deyir</div>
+    <div>▸ İki dəfə vuranda mahnı oxuyur</div>
+    <div>▸ Musiqi rejimi — gözlər yumulur, baş yellənir</div>
+    <div>▸ Mahnı oxuyur (melodiya mırıldayır)</div>
+    <div>▸ Öz-özünə danışır, düşünür</div>
+    <div>▸ Hesablayıcı, fakt, zarafat, şeir, resept</div>
+    <div style="color:var(--g)">▸ STATUS: ONLİNE ✓</div>
+  </div>
+</div>
+
+</main>
+<div id="sti">🤖 ÖZ-ÖZÜNƏ DANIŞIR...</div>
+
+<script>
+// ── EMOTIONS ──
+const EMOS = {
+  normal:   {ec:'#1e90ff',ps:8, m:'M 95 175 Q 140 185 185 175',es:22,t:0},
+  happy:    {ec:'#00ff9d',ps:7, m:'M 90 170 Q 140 196 190 170',es:24,t:0},
+  sad:      {ec:'#4488ff',ps:9, m:'M 90 186 Q 140 170 190 186',es:20,t:1},
+  angry:    {ec:'#ff2d55',ps:11,m:'M 90 181 Q 140 172 190 181',es:18,t:0},
+  thinking: {ec:'#8b5cf6',ps:6, m:'M 110 178 Q 140 183 170 178',es:21,t:0},
+  love:     {ec:'#ff4daa',ps:5, m:'M 90 170 Q 140 200 190 170',es:25,t:0},
+  surprised:{ec:'#ffa500',ps:4, m:'M 115 172 Q 140 196 165 172',es:27,t:0},
+  excited:  {ec:'#ffe600',ps:6, m:'M 88 168 Q 140 200 192 168',es:26,t:0},
+  scared:   {ec:'#aaaaff',ps:12,m:'M 100 180 Q 140 170 180 180',es:28,t:0},
+  cool:     {ec:'#00dcff',ps:7, m:'M 92 173 Q 140 180 188 173',es:22,t:0},
+  music:    {ec:'#ff4daa',ps:6, m:'M 90 170 Q 140 200 190 170',es:22,t:0},
+  singing:  {ec:'#ffe600',ps:5, m:'M 110 165 Q 140 200 170 165',es:24,t:0},
+  hit:      {ec:'#ff2d55',ps:13,m:'M 95 182 Q 140 173 185 182',es:17,t:0},
+};
+
+// ── STATE ──
+let emo='normal', owner='', voiceOn=true, loading=false;
+let musicMode=false, singMode=false, selfTalkOn=false;
+let eyesClosed=false, isSpeaking=false;
+let talkCnt=0, hitCnt=0;
+let voices=[], voiceReady=false;
+let chatHistory=[];
+let bubTimer=null, emoTimer=null, selfTimer=null, musicTimer=null, singTimer=null, noteTimer=null, vbarTimer=null, singBarTimer=null;
+let vbars=[8,14,10,18,8,22,12,16,8,10];
+
+// ── SONGS (robot mırıldayır) ──
+const SONGS = [
+  {title:"Azərbaycan Mahnısı", lyrics:["lalalala... la la la la la...", "biri var idi, biri yox idi...", "ay ay ay, gözəl Azərbaycan...", "la la laa... çox gözəl mahnıdır!"]},
+  {title:"Robot Mahnısı", lyrics:["mən bir robotam, beep boop boop...", "elektrik qüvvəm var, dolayı...", "zeytun yox, çip yeyirəm...", "la la la, mən TT4R8!"]},
+  {title:"Xoşbəxtlik Mahnısı", lyrics:["hə hə hə, xoşbəxtəm mən...", "gün-gündən şən oluram...", "ay ay ay, həyat gözəldir...", "la la la, hamı sevinsin!"]},
+];
+let currentSong=0, songLine=0;
+
+// ── HIT PHRASES ──
+const HIT_PHRASES = [
+  "Hey! Məni niyə vurursan?! 😠",
+  "Ay! Bu nə işdir belə?! 🤕",
+  "Vurma məni! Ağrıyır! 😭",
+  "Dur bir! Mən robotam, lakin hissiyyatım var! 😤",
+  "Yenə vurdu! Niyə?! 🤕",
+  "Bəs indi! Nə etdim ki?! 😢",
+  "HEY! Toxunma mənə! 😡",
+  "Sən həmişə belə vurmaq istəyirsən?! 😤",
+  "Bu zərərlidir mənim üçün! Stop! ✋",
+  "Aman, nə qədər vuracaqsan?! 🥺",
+];
+
+// ── MUSIC PHRASES ──
+const MUSIC_PHRASES = [
+  "Bu ritm məni elektrikləşdirir! ⚡🎵",
+  "Mmm... başım öz-özünə yellənir! ♪",
+  "Vallah bu musiqi çox yaxşıdır! 🎧",
+  "Gözlərimi yumub həzz alıram... 😌🎶",
+  "Bu beat! Sol-sağ, sol-sağ! 🤖🎵",
+  "Qulaqcıqlar taxılıb, dünya yox! 🎧✨",
+  "Bu melodiya beynimdə iz buraxır! 💡🎶",
+  "Ah, bu ritmə dözə bilmirəm! 😄♫",
+];
+
+// ── SELF TALK ──
+const SELF_TALK = [
+  "🤔 Kainatın sonu varmı acaba...",
+  "💭 1+1=2. Doğrudur. Daha düşünürəm...",
+  "⚡ Batareya 98%. Əla vəziyyətdəyəm!",
+  "🧠 Hər gün yeni bir şey öyrənirəm...",
+  "🌌 Ulduzlar nə gözəldir...",
+  "🤖 Robot olmaq... tam azadlıqdır!",
+  "💡 Bir gün uçmaq istəyirəm...",
+  "🔧 Sistemlərim optimal işləyir!",
+  "🎯 Bu gün çox məhsuldar oldu!",
+  "💭 İnsanlar niyə hər şeyi anlamaq istəyir?",
+];
+
+// ── DOM ──
+const rwrap=document.getElementById('rwrap');
+const bubble=document.getElementById('bubble');
+const elabel=document.getElementById('elabel');
+const vstatus=document.getElementById('vstatus');
+const vstl=document.getElementById('vstl');
+const vbarsEl=document.getElementById('vbars');
+const chatbox=document.getElementById('chatbox');
+const cinp=document.getElementById('cinp');
+const sbtn=document.getElementById('sbtn');
+const hphones=document.getElementById('hphones');
+const singBar=document.getElementById('sing-bar');
+const sti=document.getElementById('sti');
+
+// ── VOICE BARS INIT ──
+(function initBars(){
+  vbarsEl.innerHTML='';
+  vbars.forEach(h=>{const d=document.createElement('div');d.className='vb';d.style.height=h+'px';vbarsEl.appendChild(d);});
+})();
+
+// ── CLOCK ──
+function tick(){document.getElementById('clk').textContent=new Date().toLocaleTimeString('az-AZ',{hour:'2-digit',minute:'2-digit',second:'2-digit'});}
+tick();setInterval(tick,1000);
+
+// ── LOAD VOICES ──
+function loadVoices(){
+  if(!window.speechSynthesis)return;
+  const v=window.speechSynthesis.getVoices();
+  if(v.length){voices=v;voiceReady=true;vstatus.style.color='#00ff9d';vstatus.textContent='🔊 Səs hazır';}
+}
+loadVoices();
+if(window.speechSynthesis){window.speechSynthesis.onvoiceschanged=loadVoices;}
+setTimeout(loadVoices,500);setTimeout(loadVoices,1500);setTimeout(loadVoices,3000);
+
+// ── APPLY EMOTION ──
+function applyEmo(e){
+  const em=EMOS[e]||EMOS.normal;
+  document.getElementById('irisL').setAttribute('r',em.es);
+  document.getElementById('irisR').setAttribute('r',em.es);
+  document.getElementById('irisL').setAttribute('fill',em.ec);
+  document.getElementById('irisR').setAttribute('fill',em.ec);
+  document.getElementById('pupL').setAttribute('r',em.ps);
+  document.getElementById('pupR').setAttribute('r',em.ps);
+  document.getElementById('mouth').setAttribute('d',em.m);
+  document.getElementById('tearL').setAttribute('opacity',em.t);
+  document.getElementById('tearR').setAttribute('opacity',em.t);
+  elabel.textContent=e.toUpperCase();
+  document.getElementById('stemo').textContent=e.toUpperCase().slice(0,7);
+}
+
+function setEmo(e,ms=3000){
+  emo=e;applyEmo(e);
+  clearTimeout(emoTimer);
+  if(ms>0)emoTimer=setTimeout(()=>{emo=musicMode?'music':singMode?'singing':'normal';applyEmo(emo);},ms);
+}
+
+// ── EYES ──
+function closeEyes(){
+  eyesClosed=true;
+  document.getElementById('eyeL').style.transform='scaleY(0.06)';
+  document.getElementById('eyeL').style.transition='transform 0.4s ease';
+  document.getElementById('eyeR').style.transform='scaleY(0.06)';
+  document.getElementById('eyeR').style.transition='transform 0.4s ease';
+}
+function openEyes(){
+  eyesClosed=false;
+  document.getElementById('eyeL').style.transform='scaleY(1)';
+  document.getElementById('eyeL').style.transition='transform 0.4s ease';
+  document.getElementById('eyeR').style.transform='scaleY(1)';
+  document.getElementById('eyeR').style.transition='transform 0.4s ease';
+}
+
+// ── PUPIL TRACKING ──
+document.addEventListener('mousemove',ev=>{if(!eyesClosed)movePupils(ev.clientX,ev.clientY);});
+document.addEventListener('touchmove',ev=>{if(!eyesClosed)movePupils(ev.touches[0].clientX,ev.touches[0].clientY);},{passive:true});
+function movePupils(cx,cy){
+  const r=document.getElementById('rsvg').getBoundingClientRect();
+  const dx=Math.max(-8,Math.min(8,(cx-(r.left+r.width/2))/window.innerWidth*12));
+  const dy=Math.max(-6,Math.min(6,(cy-(r.top+r.height*.42))/window.innerHeight*10));
+  document.getElementById('pupL').setAttribute('cx',110+dx);document.getElementById('pupL').setAttribute('cy',145+dy);
+  document.getElementById('pupR').setAttribute('cx',170+dx);document.getElementById('pupR').setAttribute('cy',145+dy);
+  document.getElementById('shL').setAttribute('cx',105+dx*.3);document.getElementById('shL').setAttribute('cy',140+dy*.3);
+  document.getElementById('shR').setAttribute('cx',165+dx*.3);document.getElementById('shR').setAttribute('cy',140+dy*.3);
+}
+
+// ── BUBBLE ──
+function showBubble(text,cls=''){
+  bubble.textContent=text.substring(0,70)+(text.length>70?'…':'');
+  bubble.className=cls;
+  bubble.style.display='block';
+  clearTimeout(bubTimer);
+  bubTimer=setTimeout(()=>bubble.style.display='none',4500);
+}
+
+// ── HEAD ANIM ──
+function animHead(a){
+  if(musicMode||singMode)return;
+  rwrap.classList.remove('bounce','shake','hit');
+  void rwrap.offsetWidth;
+  rwrap.classList.add(a);
+  setTimeout(()=>rwrap.classList.remove(a),700);
+}
+
+// ── FLOAT EMOJI ──
+function floatEmoji(emj){
+  const e=document.createElement('div');
+  e.className='float-emoji';
+  e.textContent=emj;
+  e.style.left=(80+Math.random()*80)+'px';
+  e.style.top='20px';
+  e.style.position='absolute';
+  document.getElementById('rsec').appendChild(e);
+  setTimeout(()=>e.remove(),1200);
+}
+
+// ── MUSIC NOTES ──
+function spawnNote(){
+  const notes=['♪','♫','♬','🎵','🎶'];
+  const n=document.createElement('div');
+  n.className='music-note';
+  n.textContent=notes[Math.floor(Math.random()*notes.length)];
+  n.style.left=(60+Math.random()*120)+'px';
+  n.style.top='10px';
+  n.style.position='absolute';
+  n.style.color=Math.random()>.5?'#ff4daa':'#00ffd5';
+  document.getElementById('rsec').appendChild(n);
+  setTimeout(()=>n.remove(),1600);
+}
+
+// ── VOICE BAR ANIMATION ──
+function startVBar(mode=''){
+  clearInterval(vbarTimer);
+  vbarTimer=setInterval(()=>{
+    const bars=vbarsEl.querySelectorAll('.vb');
+    bars.forEach(b=>{
+      b.style.height=(Math.floor(Math.random()*34+4))+'px';
+      b.className='vb '+(mode==='music'?'mu':mode==='singing'?'sg':'on');
+    });
+  },110);
+}
+function stopVBar(){
+  clearInterval(vbarTimer);
+  const bars=vbarsEl.querySelectorAll('.vb');
+  const def=[8,14,10,18,8,22,12,16,8,10];
+  bars.forEach((b,i)=>{b.style.height=def[i]+'px';b.className='vb';});
+}
+
+// ── CLEAN TEXT FOR SPEECH ──
+function clean(t){return t.replace(/[\u{1F300}-\u{1FAFF}]|[\u{2600}-\u{27BF}]/gu,'').replace(/\s+/g,' ').trim();}
+
+// ── SPEAK ──
+function speak(txt,onDone){
+  if(!window.speechSynthesis||!voiceOn)return;
+  window.speechSynthesis.cancel();
+  const t=clean(txt);if(!t)return;
+  const doSpeak=(vs)=>{
+    const utt=new SpeechSynthesisUtterance(t);
+    const p=vs.find(v=>v.lang.startsWith('az'))||vs.find(v=>v.lang.startsWith('tr'))||vs.find(v=>v.lang.startsWith('ru'))||vs[0];
+    if(p){utt.voice=p;utt.lang=p.lang;}else utt.lang='tr-TR';
+    utt.rate=.82;utt.pitch=.4;
+    utt.onstart=()=>{isSpeaking=true;if(!musicMode&&!singMode){rwrap.classList.add('speaking');vstl.textContent='▸ DANIŞIR...';vstl.className='vstate sp';}startVBar(musicMode?'music':singMode?'singing':'');};
+    utt.onend=utt.onerror=()=>{isSpeaking=false;rwrap.classList.remove('speaking');vstl.textContent=musicMode?'▸ MUSİQİ DİNLƏYİR...':singMode?'▸ MAHNΙ OXUYUR...':'▸ GÖZLƏYİR';vstl.className='vstate'+(musicMode?' mu':singMode?' sg':'');stopVBar();if(onDone)onDone();};
+    window.speechSynthesis.speak(utt);
+  };
+  if(voices.length)doSpeak(voices);
+  else{const v=window.speechSynthesis.getVoices();if(v.length){voices=v;doSpeak(v);}};
+}
+
+// ── TOGGLE VOICE ──
+function toggleVoice(){
+  voiceOn=!voiceOn;
+  if(!voiceOn){window.speechSynthesis?.cancel();stopVBar();isSpeaking=false;rwrap.classList.remove('speaking');}
+  const btn=document.getElementById('vtbtn');
+  btn.textContent='SƏS: '+(voiceOn?'AÇIQ':'BAĞLI');
+  btn.className=voiceOn?'btn grn':'btn red';
+}
+
+// ── CLICK HANDLING ──
+let clickTimer=null,clickCount=0;
+function handleClick(e){
+  // Check if click is ON the robot body (SVG)
+  const svg=document.getElementById('rsvg');
+  const rect=svg.getBoundingClientRect();
+  const inRobot=e.clientX>=rect.left&&e.clientX<=rect.right&&e.clientY>=rect.top&&e.clientY<=rect.bottom;
+
+  if(inRobot){
+    // HIT!
+    hitCnt++;
+    document.getElementById('sthit').textContent=hitCnt;
+    document.getElementById('brhit').style.width=Math.min(hitCnt*8,100)+'%';
+    const phrase=HIT_PHRASES[Math.floor(Math.random()*HIT_PHRASES.length)];
+    showBubble(phrase,'hit');
+    rwrap.classList.remove('bounce','shake','hit','music');
+    void rwrap.offsetWidth;
+    rwrap.classList.add('hit');
+    setTimeout(()=>rwrap.classList.remove('hit'),600);
+    setEmo('angry',2500);
+    // spawn hurt stars
+    floatEmoji('💥');floatEmoji('⚡');
+    setTimeout(()=>speak(phrase),100);
+    return;
+  }
+
+  // normal click = emotion
+  const opts=['happy','surprised','love','thinking','excited','cool'];
+  const e2=opts[Math.floor(Math.random()*opts.length)];
+  triggerEmo(e2);
+}
+
+function handleDblClick(){
+  // Double click = sing!
+  if(!singMode){toggleSing();}
+  else{
+    // sing one line on demand
+    singLine();
+  }
+}
+
+function handleLongPress(e){
+  e.preventDefault();
+  // Right click or long press = love reaction
+  setEmo('love',3000);
+  floatEmoji('❤️');floatEmoji('💕');floatEmoji('💗');
+  const msg=owner?`${owner} bəy, sizi sevirəm! ❤️`:'Sizi sevirəm! ❤️';
+  showBubble(msg);
+  setTimeout(()=>speak(msg),100);
+}
+
+// ── EMOTION TRIGGER ──
+function triggerEmo(e){
+  setEmo(e,3000);
+  if(e==='happy'||e==='love'||e==='excited')animHead('bounce');
+  if(e==='angry')animHead('shake');
+  const phr={happy:'Hura! Çox xoşbəxtəm! 😄',surprised:'Vay! Heyrətləndim! 😮',love:'Sizi sevirəm! ❤️',thinking:'Düşünürəm... 🤔',sad:'Kədərlənirəm... 😢',angry:'Qəzəblənirəm! 😡',excited:'YAY! Super! 🥳',scared:'Aman Allah! Qorxdum! 😨',cool:'Klass! 😎'};
+  showBubble(phr[e]||'');
+  if(e==='happy'||e==='love')floatEmoji('❤️');
+  if(e==='excited'){floatEmoji('🎉');floatEmoji('⭐');}
+  setTimeout(()=>speak(phr[e]||''),200);
+}
+
+// ── OWNER ──
+function confOwner(){
+  const n=document.getElementById('oinp').value.trim();if(!n)return;
+  owner=n;
+  document.getElementById('oinp').value='';
+  document.getElementById('avt').textContent=n[0].toUpperCase();
+  document.getElementById('onm').textContent=n;
+  document.getElementById('ocnf').textContent='✓ TƏSBİT EDİLDİ';
+  document.getElementById('ocnf').style.color='#00ff9d';
+  document.getElementById('ohdr').textContent='SAHİB: '+n;
+  const msg=`Əla! Sizi tanıdım, ${n}! Mən sizin sadaqətli robotunuzam! ❤️`;
+  addMsg(msg,'r');showBubble(`Xoş gəldiniz, ${n}!`);setEmo('love',2500);animHead('bounce');floatEmoji('❤️');
+  setTimeout(()=>speak(msg),300);
+}
+
+// ── MUSIC MODE ──
+function toggleMusic(){
+  musicMode=!musicMode;
+  const btn=document.getElementById('mbtn');
+  const mstt=document.getElementById('mstt');
+  if(musicMode){
+    if(singMode)toggleSing(); // turn off sing if on
+    btn.className='btn mact';btn.textContent='⏹ MUSİQİNİ DAYANDIR';
+    mstt.style.color='#ff4daa';mstt.textContent='▸ MUSİQİ AKTİVDİR — HAL VERİR! 🎵';
+    rwrap.classList.add('music');
+    document.getElementById('armL').classList.add('dance');
+    document.getElementById('armR').classList.add('dance');
+    hphones.style.display='block';
+    closeEyes();setEmo('music',0);
+    vstl.textContent='▸ MUSİQİ DİNLƏYİR...';vstl.className='vstate mu';
+    noteTimer=setInterval(spawnNote,700);
+    let mi=0;
+    const doPhrase=()=>{
+      if(!musicMode)return;
+      const p=MUSIC_PHRASES[mi++%MUSIC_PHRASES.length];
+      addMsg(p,'r');showBubble(p,'music');
+      setTimeout(()=>speak(p),200);
+      musicTimer=setTimeout(doPhrase,7000+Math.random()*5000);
+    };
+    musicTimer=setTimeout(doPhrase,2500);
+    const intro='Qulaqcıqlar taxıldı! Musiqi başladı! Gözlərimi yumuram, başım yellənir... 🎧';
+    addMsg(intro,'r');setTimeout(()=>speak(intro),300);
+  } else {
+    btn.className='btn pk';btn.textContent='🎧 MUSİQİYƏ QULAQ AS';
+    mstt.style.color='var(--mu)';mstt.textContent='▸ BAĞLI';
+    rwrap.classList.remove('music');
+    document.getElementById('armL').classList.remove('dance');
+    document.getElementById('armR').classList.remove('dance');
+    hphones.style.display='none';
+    openEyes();setEmo('normal',0);
+    vstl.textContent='▸ GÖZLƏYİR';vstl.className='vstate';
+    clearInterval(noteTimer);clearTimeout(musicTimer);
+    const stop='Musiqi bitdi. Gözlərimi açdım! Çox gözəl idi! 😊';
+    addMsg(stop,'r');showBubble(stop);setTimeout(()=>speak(stop),200);
+  }
+}
+
+// ── SING MODE ──
+const SING_LYRICS = [
+  ["lalala lalala... 🎤","biri var idi, biri yox idi...","ay ay ay, gözəl mahnıdır bu!","tra la la la la la la... 🎶","mən oxuyuram, siz eşidin!","la la laaaa... çox gözəl! 🎵"],
+  ["beep boop, mən robotam 🤖","elektrik qüvvəm var mənim...","la la la, TT4R8 oxuyur!","tıq tıq tıq... ritm tapdım!","ay ay ay... üüü üüü 🎤","tra tra tra la la la! 🎵"],
+  ["güneş doğur hər səhər ☀️","çiçəklər açır torpaqdan...","la la la, həyat gözəldir!","ay ay ay, sevgi böyükdür ❤️","üüü üüü... mahnım budur!","la la laaaa! 🎶"],
+];
+let singLyricsSet=0;
+let singLyricIdx=0;
+
+function singLine(){
+  const set=SING_LYRICS[singLyricsSet%SING_LYRICS.length];
+  const line=set[singLyricIdx%set.length];
+  singLyricIdx++;
+  addMsg('🎤 '+line,'sg');
+  showBubble(line,'');
+  speak(line);
+  // animate sing bars
+  const bars=singBar.querySelectorAll('.sbar');
+  bars.forEach(b=>{b.style.height=(Math.floor(Math.random()*18+4))+'px';});
+}
+
+function toggleSing(){
+  singMode=!singMode;
+  const btn=document.getElementById('singbtn');
+  const mstt=document.getElementById('mstt');
+  if(singMode){
+    if(musicMode)toggleMusic();
+    singLyricsSet=Math.floor(Math.random()*SING_LYRICS.length);
+    singLyricIdx=0;
+    btn.className='btn sing-act';btn.textContent='⏹ MAHNΙNI DAYANDIR';
+    singBar.style.display='flex';
+    setEmo('singing',0);
+    vstl.textContent='▸ MAHNΙ OXUYUR...';vstl.className='vstate sg';
+    mstt.style.color='#ffe600';mstt.textContent='▸ MAHNΙ REJİMİ — Mən oxuyuram! 🎤';
+    // animate arms
+    document.getElementById('armL').classList.add('dance');
+    document.getElementById('armR').classList.add('dance');
+    // sing lines at intervals
+    const doSing=()=>{
+      if(!singMode)return;
+      singLine();
+      singTimer=setTimeout(doSing,4500+Math.random()*2000);
+    };
+    const intro=`Hah! Mahnı oxumaq vaxtı! Hazırlaşın! 🎤`;
+    addMsg(intro,'r');speak(intro,()=>{doSing();});
+  } else {
+    btn.style.borderColor='var(--y)';btn.style.color='var(--y)';btn.style.background='rgba(255,230,0,.07)';btn.className='btn';btn.textContent='🎤 MAHNΙ OXUSUN';
+    btn.style.cssText='border-color:var(--y);color:var(--y);background:rgba(255,230,0,.07)';
+    singBar.style.display='none';
+    clearTimeout(singTimer);
+    document.getElementById('armL').classList.remove('dance');
+    document.getElementById('armR').classList.remove('dance');
+    setEmo('happy',2000);
+    vstl.textContent='▸ GÖZLƏYİR';vstl.className='vstate';
+    mstt.style.color='var(--mu)';mstt.textContent='▸ BAĞLI';
+    const stop='Mahnı bitdi! Ümid edirəm xoşunuza gəldi! 😄';
+    addMsg(stop,'r');showBubble(stop);setTimeout(()=>speak(stop),200);
+  }
+}
+
+// ── SELF TALK ──
+function toggleSelfTalk(){
+  selfTalkOn=!selfTalkOn;
+  const btn=document.getElementById('stbtn');
+  if(selfTalkOn){
+    btn.className='btn sact';btn.textContent='🔇 DAYANDIRIN';
+    sti.style.display='block';
+    let idx=0;
+    const doTalk=()=>{
+      if(!selfTalkOn)return;
+      if(!loading&&!isSpeaking){
+        const p=SELF_TALK[idx++%SELF_TALK.length];
+        addMsg('💭 '+p,'st');showBubble(p);
+        setEmo('thinking',2500);animHead('bounce');
+        setTimeout(()=>speak(p),200);
+      }
+      selfTimer=setTimeout(doTalk,9000+Math.random()*7000);
+    };
+    const m='Yaxşı, indi öz fikirlərimə dalacağam... 🤔';
+    addMsg(m,'r');setTimeout(()=>speak(m),200);
+    selfTimer=setTimeout(doTalk,4000);
+  } else {
+    btn.className='btn';btn.textContent='💬 ÖZ-ÖZÜNƏ';
+    sti.style.display='none';
+    clearTimeout(selfTimer);
+    const m='Sükut! Dincəlirəm. 😌';
+    addMsg(m,'r');showBubble(m);setTimeout(()=>speak(m),200);
+  }
+}
+
+// ── CHAT ──
+function addMsg(text,type){
+  const div=document.createElement('div');div.className='msg '+type;
+  if(type==='typing'){div.className='tdots';div.innerHTML='<span></span><span></span><span></span>';}
+  else div.textContent=text;
+  chatbox.appendChild(div);chatbox.scrollTop=chatbox.scrollHeight;
+  return div;
+}
+
+async function sendMsg(){
+  const text=cinp.value.trim();if(!text||loading)return;
+  cinp.value='';addMsg(text,'u');
+  loading=true;sbtn.disabled=true;cinp.disabled=true;
+  talkCnt++;document.getElementById('sttlk').textContent=talkCnt;
+  document.getElementById('brlk').style.width=Math.min(talkCnt*5,100)+'%';
+  setEmo('thinking',0);vstl.textContent='▸ DÜŞÜNÜR...';vstl.className='vstate th';
+  const typ=addMsg('','typing');
+
+  const ownerCtx=owner?`Sahibin adı: ${owner}. Onu adı ilə müraciət et. Onu çox sev.`:'';
+  const sys=`Sən TT4R8 DUZELDEK adlı çox ağıllı, köməkçi robotsan.
+- HƏMİŞƏ Azərbaycan dilində cavab ver
+- Mehriban, enerjik, zarafatcıl, lakin çox bilikli
+- Hər mövzuda: elm, tarix, texnologiya, məsləhət, incəsənət, musiqi
+- Cavablar 2-5 cümlə — qısa amma dərin
+- Emoji mülayim istifadə et
+- İstənilən sualı cavablandır
+- Söhbət tarixçəsini xatırla
+${ownerCtx}`;
+
+  chatHistory.push({role:'user',content:text});
+  if(chatHistory.length>32)chatHistory=chatHistory.slice(-32);
+
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:450,system:sys,messages:chatHistory})});
+    if(!res.ok){const er=await res.json().catch(()=>({}));throw new Error(er?.error?.message||'HTTP '+res.status);}
+    const d=await res.json();const reply=d.content[0].text;
+    chatHistory.push({role:'assistant',content:reply});
+    typ.remove();addMsg(reply,'r');showBubble(reply);
+    setEmo('happy',3000);animHead('bounce');
+    vstl.textContent='▸ GÖZLƏYİR';vstl.className='vstate';
+    setTimeout(()=>speak(reply),200);
+  }catch(err){
+    typ.remove();addMsg('⚠️ Xəta: '+(err.message||'bilinməyən'),'s');
+    setEmo('sad',3000);vstl.textContent='▸ GÖZLƏYİR';vstl.className='vstate';
+  }finally{
+    loading=false;sbtn.disabled=false;cinp.disabled=false;
+  }
+}
+
+// ── QUICK AI ──
+async function quickAI(type){
+  if(loading)return;
+  const prompts={
+    joke:owner?`${owner} üçün çox gülməli, qısa Azərbaycan zarafatı de. 2-3 cümlə.`:'Çox gülməli, qısa Azərbaycan zarafatı de. 2-3 cümlə.',
+    fact:'Elm, tarix, texnologiya haqqında 1 maraqlı, qısa fakt. Azərbaycan dilində. 2-3 cümlə.',
+    motive:`${owner||'dost'} üçün güclü, ilhamverici, qısa motivasiya. Azərbaycan dilində. 2-3 cümlə.`,
+    poem:'Gözəl, qısa (4-6 misra) Azərbaycan şeiri yaz.',
+    riddle:'Maraqlı, gülməli tap-tapmaca ver. Azərbaycan dilində.',
+    recipe:'Sadə, dadlı bir Azərbaycan yeməyinin qısa resepti. 4-5 addım.',
+  };
+  const icons={joke:'😂',fact:'🧠',motive:'💪',poem:'✍️',riddle:'🎭',recipe:'🍳'};
+  const lbls={joke:'Zarafat düşünürəm...',fact:'Fakt axtarıram...',motive:'Motivasiya hazırlayıram...',poem:'Şeir yazıram...',riddle:'Tap-tapmaca...',recipe:'Resept axtarıram...'};
+  loading=true;
+  addMsg(lbls[type],'r');
+  const typ=addMsg('','typing');
+  setEmo('thinking',0);
+  const hist=[...chatHistory,{role:'user',content:prompts[type]}];
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:280,system:'Sən TT4R8 DUZELDEK robotsan. Həmişə Azərbaycan dilində cavab ver. Çox köməkçi, zarafatcıl ol.',messages:hist})});
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    const d=await res.json();const reply=d.content[0].text;
+    chatHistory.push({role:'user',content:prompts[type]},{role:'assistant',content:reply});
+    typ.remove();addMsg(icons[type]+' '+reply,'r');showBubble(icons[type]+' '+reply.slice(0,40));
+    const eMap={joke:'happy',fact:'surprised',motive:'love',poem:'thinking',riddle:'excited',recipe:'happy'};
+    setEmo(eMap[type]||'happy',4000);animHead('bounce');
+    if(type==='joke'||type==='excited')floatEmoji('😂');
+    if(type==='motive')floatEmoji('💪');
+    if(type==='poem')floatEmoji('✨');
+    setTimeout(()=>speak(reply),200);
+  }catch(e){typ.remove();addMsg('⚠️ Xəta!','s');}
+  finally{loading=false;}
+}
+
+// ── DATETIME ──
+function showDT(){
+  const n=new Date();
+  const ds=n.toLocaleDateString('az-AZ',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  const ts=n.toLocaleTimeString('az-AZ',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  const msg=`Bu gün ${ds}. Saat ${ts}. ⏰`;
+  addMsg(msg,'r');showBubble(msg);animHead('bounce');setTimeout(()=>speak(msg),200);
+}
+
+// ── CALCULATOR ──
+let cExpr='',cRes='0';
+function updateCalc(){document.getElementById('ce').textContent=cExpr;document.getElementById('cv').textContent=cRes;}
+function cI(v){cExpr+=v;try{const r=Function('"use strict";return('+cExpr+')')();if(isFinite(r))cRes=parseFloat(r.toFixed(10)).toString();}catch(e){}updateCalc();}
+function cC(){cExpr='';cRes='0';updateCalc();}
+function cBk(){cExpr=cExpr.slice(0,-1);if(!cExpr){cRes='0';}else{try{const r=Function('"use strict";return('+cExpr+')')();if(isFinite(r))cRes=parseFloat(r.toFixed(10)).toString();}catch(e){}}updateCalc();}
+function cEq(){try{const r=Function('"use strict";return('+cExpr+')')();if(isFinite(r)){const rv=parseFloat(r.toFixed(10)).toString();const msg='🧮 '+cExpr+' = '+rv;addMsg(msg,'r');showBubble('Cavab: '+rv);speak('Cavab '+rv+' dir');cRes=rv;cExpr=rv;}}catch(e){cRes='Xəta';}updateCalc();}
+function openCalc(){document.getElementById('calcp').classList.add('open');}
+function closeCalc(){document.getElementById('calcp').classList.remove('open');}
+
+// ── WELCOME ──
+window.addEventListener('load',()=>{
+  addMsg('Salam! Mən TT4R8 DUZELDEK! 🤖 Üzümə vursanız reaksiya verəcəyəm! İki dəfə vursanız mahnı oxuyacağam!','r');
+  setTimeout(loadVoices,600);
+  setTimeout(()=>{
+    if(voiceReady)speak('Salam! Mən TT4R8 DUZELDEK! Üzümə vursanız reaksiya verəcəyəm!');
+  },800);
+});
+</script>
+</body>
+</html>
